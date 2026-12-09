@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="referrer" content="no-referrer">
+  <title>Email confirmed | Idris</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main>
+    <div class="mark" id="mark" aria-hidden="true">✓</div>
+    <h1 id="title">Email confirmed</h1>
+    <p id="text">Jazakallah khair! Your account is ready.</p>
+    <div class="card" id="next">Go back to the <strong>Idris</strong> app on your phone and tap <strong>Log in</strong>.</div>
+  </main>
+  <script>
+    // The confirmation link brings login details (or an error) after the "#" in the address.
+    // This page never uses or sends them anywhere: it only reads whether there was an error,
+    // then removes them from the address bar.
+    var hash = new URLSearchParams(location.hash.slice(1));
+    var query = new URLSearchParams(location.search);
+    var code = hash.get('error_code') || query.get('error_code') || hash.get('error') || query.get('error');
+    if (code) {
+      document.getElementById('mark').textContent = '!';
+      document.getElementById('title').textContent = /expired/.test(code) ? 'This link has expired' : 'This link didn’t work';
+      document.getElementById('text').textContent = 'Confirmation links can only be used once, and only for a limited time.';
+      document.getElementById('next').innerHTML = 'If you already confirmed, just open the <strong>Idris</strong> app and log in. Otherwise, sign up again in the app to get a new link.';
+    }
+    if (location.hash || location.search) history.replaceState(null, '', location.pathname);
+  </script>
+</body>
+</html>
